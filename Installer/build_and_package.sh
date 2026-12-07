@@ -136,7 +136,7 @@ echo "Building Eigenframe (Release)..."
 cd "$SCRIPT_DIR"
 
 # Remove any previous binary first, so a build that fails cannot be mistaken for
-# a build that succeeded because a stale artefact is still sitting there.
+# a build that succeeded because a stale artifact is still sitting there.
 rm -f "$BUILD_DIR/Eigenframe"
 
 # Do not pipe through grep: it discards the exit status and hides real errors.
@@ -206,7 +206,7 @@ echo "  App bundle assembled"
 # ---- Step 5: Code sign ----
 #
 # Notes on the flags:
-#   --options runtime  enables the hardened runtime. This is the control that
+#   --options runtime  turns on the hardened runtime. This is the control that
 #                      stops another process injecting code into an app that
 #                      holds Input Monitoring. Do not remove it.
 #   --timestamp        binds a secure timestamp so the signature stays valid
@@ -317,12 +317,11 @@ fi
 
 # ---- Step 9: Install to /Applications ----
 #
-# The previous version of this script re-signed the installed copy WITHOUT
-# --entitlements and with stderr discarded. That silently stripped the
-# entitlements from the app users actually run, and would strip the hardened
-# runtime flag too. It is also unnecessary: `ditto` preserves the signature
-# exactly, and TCC keys on the code signing identity, which does not change when
-# the bundle moves. So: copy, then verify. Never re-sign after a copy.
+# Never re-sign after a copy. Re-signing without --entitlements silently strips
+# the entitlements and the hardened runtime flag from the installed app. It is
+# also unnecessary: `ditto` preserves the signature exactly, and TCC keys on
+# the code signing identity, which does not change when the bundle moves. So:
+# copy, then verify.
 
 if [ "$DO_INSTALL" -eq 1 ]; then
     echo ""
@@ -348,10 +347,10 @@ echo "   DMG:           Installer/Eigenframe.dmg"
 echo ""
 echo "   IMPORTANT: Launch from /Applications (not the DMG)"
 echo "   On first launch, macOS will prompt for Input Monitoring."
-echo "   Enable Eigenframe in System Settings -> Privacy & Security"
+echo "   Turn on Eigenframe in System Settings -> Privacy & Security"
 echo "   -> Input Monitoring for the pause-while-typing feature."
 echo ""
-echo "   Note: enabling the hardened runtime changes the code signature."
+echo "   Note: turning on the hardened runtime changes the code signature."
 echo "   The first build after this change will ask for Input Monitoring"
 echo "   again, once. That is macOS noticing the app is genuinely different,"
 echo "   and is expected."

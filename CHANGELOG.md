@@ -5,6 +5,16 @@ All notable changes to Eigenframe are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Eigenframe uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- The entitlements file had a stray backslash in its document type line, so it was not valid XML and `codesign` refused it, which stopped a signed build.
+
+### Changed
+- Help and the installer's notes say "turn on" for switches and use American spelling throughout.
+- CI checks every property list with `plutil`, signs a test bundle with the hardened runtime and the entitlements and confirms both are present, and builds with compiler warnings treated as errors. Every GitHub Action is pinned to a full commit, the workflow can only read the repository, and Dependabot watches the workflow actions.
+- The writing checks run the shared house standards from `house-standards/`, the copy every app in the portfolio carries, with this app's settings in `standards.config.json`.
+
 ## [1.5.3] - 2026-11-24
 
 ### Changed
@@ -62,7 +72,7 @@ Eigenframe uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Per-Space wallpapers now follow their desktop when Spaces are reordered in Mission Control. Assignments were keyed by a Space's 1-based position rather than its identity, so moving a desktop left its wallpaper behind on the old slot. They are now keyed by each Space's persistent UUID, which is stable across both reordering and reboots.
 - Reordering, adding, or removing a desktop is now detected automatically. Previously the Space list was only re-read when you switched to a different desktop, so a reorder stayed invisible until you pressed "Refresh". A lightweight poll now catches the change within a fraction of a second, republishing only when the list actually differs.
 - The Input Monitoring prompt no longer appears when permission is already granted. The event tap was attempted once very early in launch, before macOS had finished resolving permissions, and a nil result was treated as a denial. It is now retried with backoff before concluding permission is missing, and appears at most once per launch.
-- The Input Monitoring prompt is no longer shown at all to users who have not enabled "Pause while typing". The tap is only installed when the feature is in use.
+- The Input Monitoring prompt is no longer shown at all to users who have not turned on "Pause while typing". The tap is only installed when the feature is in use.
 - The prompt now explains that Eigenframe must be quit from its menu bar icon. It runs as a menu bar agent, so closing the window does not quit it. It also explains that a stale permission entry may need to be switched off and on after reinstalling.
 
 ### Changed
@@ -86,7 +96,7 @@ Eigenframe uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [1.1.0] - 2026-05-29
 
 ### Added
-- Launch at login option in the control panel footer. Uses `SMAppService.mainApp` — no helper process required. The setting persists across launches.
+- Launch at login option in the control panel footer. Uses `SMAppService.mainApp`, so no helper process is required. The setting persists across launches.
 
 ## [1.0.0] - 2026-05-20
 
@@ -94,14 +104,14 @@ Eigenframe uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Assign any static image or video to each Mission Control Space independently
 - Supported image formats: JPEG, PNG, HEIC, HEIF, GIF, WebP, TIFF, BMP
 - Supported video formats: MP4, MOV, M4V, MKV, AVI, WebM, HEVC, 3GP
-- Seamless gapless video looping via AVPlayerLooper
+- Gapless video looping via AVPlayerLooper
 - Drag-and-drop assignment directly onto Space cards
 - Click the + icon on any Space card to open a file browser
 - File picker via right-click context menu on any Space card
 - Thumbnail preview on each Space card with IMAGE / VIDEO badge
 - Active Space highlighted with a distinct border
 - Pause / Resume toggle in the control panel and menu bar
-- Pause while typing — video wallpapers pause automatically during keyboard input (requires Input Monitoring permission)
+- Pause while typing: video wallpapers pause automatically during keyboard input (requires Input Monitoring permission)
 - Assignments persisted to ~/Library/Application Support/Eigenframe/assignments.json
 - Stale assignments pruned automatically when Spaces are removed
 - Refresh button for Spaces added after launch

@@ -6,12 +6,12 @@ import OSLog
 
 struct SpaceSlotView: View {
     let spaceUUID:  String
-    let spaceIndex: Int      // 1-based display position only — never a storage key
+    let spaceIndex: Int      // 1-based display position only, never a storage key
     let isActive:   Bool
     let isHovered:  Bool
 
     // Read directly from ConfigStore so the view updates reactively
-    // when assignments change — a plain `let mediaPath` prop would not
+    // when assignments change; a plain `let mediaPath` prop would not
     // trigger a re-render when the store updates.
     @ObservedObject private var config = ConfigStore.shared
     private var mediaPath: String? { config.mediaPath(forSpaceUUID: spaceUUID) }
@@ -202,7 +202,7 @@ struct SpaceSlotView: View {
         let targetUUID = spaceUUID
 
         // The drop message arrives on the main thread via kDragIPCDrop.
-        // We must return from handleDrop immediately — any work done here
+        // We must return from handleDrop immediately; any work done here
         // blocks the drag IPC message pump and causes kDragIPCDropPing
         // timeout errors that freeze drag and drop system-wide.
         //
@@ -238,7 +238,7 @@ struct SpaceSlotView: View {
                 resolvedPath = clean
             }
 
-            // Wait for loadItem to complete on the background queue —
+            // Wait for loadItem to complete on the background queue,
             // safe here because we are NOT on the main thread. The wait is
             // bounded: loadItem is serviced by whichever process started the
             // drag, and an unbounded wait means a slow or hostile source can
@@ -304,7 +304,7 @@ struct SpaceSlotView: View {
             }
         case .image:
             Task.detached(priority: .userInitiated) {
-                // Try multiple loading strategies — CGImageSource can fail
+                // Try multiple loading strategies, since CGImageSource can fail
                 // on paths with special characters or iCloud files.
                 var image: NSImage? = nil
 
@@ -357,7 +357,7 @@ struct SpaceSlotView: View {
 
 // MARK: - Star Field
 
-/// Renders a static field of randomised stars. The star positions are
+/// Renders a static field of randomized stars. The star positions are
 /// generated once at init time and never change, avoiding recalculation
 /// on every SwiftUI render pass.
 struct StarFieldView: View {

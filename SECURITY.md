@@ -20,7 +20,7 @@ Please include:
 - The potential impact
 - Any suggested fixes if you have them
 
-You can expect an acknowledgement within 48 hours and a resolution or status update within 14 days.
+You can expect an acknowledgment within 48 hours and a resolution or status update within 14 days.
 
 ## What Eigenframe can and cannot reach
 
@@ -38,7 +38,7 @@ Eigenframe does **not** request Accessibility, Screen Recording, Full Disk Acces
 
 Eigenframe cannot run inside the App Sandbox: Space enumeration uses private window-server APIs, and session event taps are unavailable to sandboxed processes. Neither works under a sandbox profile.
 
-Because the app is therefore unsandboxed and can hold an Input Monitoring grant, the **hardened runtime is a required part of the build**. It enables library validation, which prevents another process running as the same user from injecting code into Eigenframe and inheriting that grant. `Installer/build_and_package.sh` signs with `--options runtime` and aborts the build if the resulting signature does not carry the flag.
+Because the app is therefore unsandboxed and can hold an Input Monitoring grant, the **hardened runtime is a required part of the build**. It turns on library validation, which prevents another process running as the same user from injecting code into Eigenframe and inheriting that grant. `Installer/build_and_package.sh` signs with `--options runtime` and aborts the build if the resulting signature does not carry the flag.
 
 Do not add `com.apple.security.cs.disable-library-validation`, `com.apple.security.cs.allow-dyld-environment-variables`, or `com.apple.security.cs.allow-unsigned-executable-memory` to the entitlements file. Any of them re-opens that path.
 

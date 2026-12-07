@@ -101,7 +101,7 @@ final class WallpaperEngine: ObservableObject {
         // That gives us a reliable way to detect missing permission.
         //
         // Only attempt this when the user actually wants pause-while-typing.
-        // Attempting it unconditionally meant users who never enable the feature
+        // Attempting it unconditionally meant users who never turn on the feature
         // were still nagged for a permission they do not need.
         guard config.pauseOnTyping else {
             Log.engine.info("Pause-on-typing disabled. Skipping event tap setup")
@@ -110,7 +110,7 @@ final class WallpaperEngine: ObservableObject {
         setupEventTap(trigger: .launch)
     }
 
-    /// Called by the UI when the user enables pause-while-typing.
+    /// Called by the UI when the user turns on pause-while-typing.
     /// Attempts to install the event tap; shows the Input Monitoring alert if denied.
     func requestTypingDetection() {
         guard eventTap == nil else { return }

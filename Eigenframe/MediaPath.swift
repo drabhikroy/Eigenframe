@@ -14,9 +14,9 @@ import OSLog
 ///
 /// The checks are deliberately structural. They do NOT require the file to
 /// exist: a path that resolves to nothing is passed through unchanged so that
-/// iCloud Drive files which have not been materialised yet keep working exactly
+/// iCloud Drive files which have not been materialized yet keep working exactly
 /// as before. What they do reject is a path that resolves to something which is
-/// not an ordinary file — a directory, a device node, a fifo, a socket. Those
+/// not an ordinary file: a directory, a device node, a fifo, a socket. Those
 /// are the shapes that turn "render this media" into "block a thread forever on
 /// /dev/fd/x" or "hand a character device to AVFoundation".
 enum MediaPath {
@@ -93,7 +93,7 @@ enum MediaPath {
             // rejection is visible in Console without leaking the user's
             // file layout to anything reading the unified log.
             Log.config.warning(
-                "Rejected media path during \(context, privacy: .public): \(reason.description, privacy: .public) — \(path, privacy: .private)"
+                "Rejected media path during \(context, privacy: .public): \(reason.description, privacy: .public) (\(path, privacy: .private))"
             )
             return nil
         }

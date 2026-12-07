@@ -178,14 +178,14 @@ final class ConfigStore: ObservableObject {
             }
         }
 
-        assignments             = Self.sanitised(migrated)
+        assignments             = Self.sanitized(migrated)
         pendingIndexAssignments = [:]
         needsIndexMigration     = false
         save()
         Log.config.info("Migrated \(migrated.count) assignment(s) from index keys to uuid keys")
     }
 
-    // MARK: - Input sanitising
+    // MARK: - Input sanitizing
 
     /// Upper bound on the on-disk store. A real one is a few kilobytes.
     private static let maxStoreBytes = 1 * 1024 * 1024
@@ -194,7 +194,7 @@ final class ConfigStore: ObservableObject {
     /// paths that are not ordinary media files, duplicate Space keys, and
     /// anything past the assignment ceiling. Applied to every path that comes
     /// off disk, since the file is editable by any process running as the user.
-    private static func sanitised(_ raw: [Assignment]) -> [Assignment] {
+    private static func sanitized(_ raw: [Assignment]) -> [Assignment] {
         var seen: Set<String> = []
         var clean: [Assignment] = []
 
@@ -254,7 +254,7 @@ final class ConfigStore: ObservableObject {
 
             if version >= 2 {
                 let store     = try decoder.decode(PersistedStore.self, from: data)
-                assignments   = Self.sanitised(store.assignments)
+                assignments   = Self.sanitized(store.assignments)
                 pauseOnTyping = store.pauseOnTyping
             } else {
                 // v1 file: stash index→path pairs; the engine calls

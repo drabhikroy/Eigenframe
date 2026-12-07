@@ -81,13 +81,13 @@ final class SpaceManager: ObservableObject {
         //      off-main mutation updates the model but leaves the UI stale
         //      until something else forces a redraw (e.g. the Refresh button).
         //   2. Timer.scheduledTimer attaches to the current thread's run loop
-        //      in .default mode. It never fires if that run loop isn't running,
+        //      in .default mode. It never fires if that run loop is not running,
         //      and stalls during UI tracking. A main-queue dispatch source has
         //      neither failure mode.
 
         // 60Hz: catches active-space switches faster than the notification.
         // Only detects a CHANGE OF ACTIVE SPACE (id64 differs). It cannot see
-        // reordering, since the active space's own id64 doesn't change when
+        // reordering, since the active space's own id64 does not change when
         // Spaces are rearranged in Mission Control.
         let active = DispatchSource.makeTimerSource(queue: .main)
         active.schedule(deadline: .now() + 1.0 / 60.0,
@@ -209,7 +209,7 @@ final class SpaceManager: ObservableObject {
                 guard let id64 = space["id64"] as? CGSSpaceID else { continue }
                 // Prefer the persistent uuid. If the key is ever absent on some
                 // OS build, synthesize a stable per-session fallback from id64 so
-                // the app still functions, that fallback simply won't survive a
+                // the app still functions, that fallback simply will not survive a
                 // reboot (same limitation the old scheme always had).
                 let uuid = (space["uuid"] as? String) ?? "id64:\(id64)"
                 result.append(SpaceInfo(uuid: uuid, id64: id64))

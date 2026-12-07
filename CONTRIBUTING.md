@@ -32,11 +32,11 @@ Open an issue and include:
 - Use `@MainActor` on any type that touches UIKit or AppKit
 - Log meaningful events using the subsystem loggers in `Log.swift`
 - Avoid force unwraps; handle errors explicitly
-- Add a comment explaining any non-obvious behaviour, particularly around private macOS APIs
+- Add a comment explaining any non-obvious behavior, particularly around private macOS APIs
 
 ## Private API Usage
 
-Eigenframe uses `CGSGetActiveSpace` and `CGSCopyManagedDisplaySpaces` from the private CoreGraphics Services layer. These APIs have been stable since macOS Mojave (10.14). Any change that adds further private API usage must include a comment explaining why no public alternative exists and what the fallback behaviour is if the API changes.
+Eigenframe uses `CGSGetActiveSpace` and `CGSCopyManagedDisplaySpaces` from the private CoreGraphics Services layer. These APIs have been stable since macOS Mojave (10.14). Any change that adds further private API usage must include a comment explaining why no public alternative exists and what the fallback behavior is if the API changes.
 
 ## License
 

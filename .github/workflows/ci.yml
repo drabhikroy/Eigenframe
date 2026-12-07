@@ -25,12 +25,25 @@ jobs:
       #   gh api repos/actions/checkout/git/ref/tags/v4 --jq .object.sha
       # then replace the tag below with `actions/checkout@<sha> # v4`.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
       - name: Show Swift version
         run: swift --version
+
+      # A malformed Info.plist or entitlements file still builds, then fails at
+      # signing or launch. plutil catches it here instead.
+      # Dashes, contractions, blocked words and American spelling, from the
+      # shared copy every app carries. standards.config.json names the files.
+      - name: House writing standards
+        run: python3 house-standards/standards.py
+
+      - name: Check property lists
+        run: plutil -lint Eigenframe/Info.plist Eigenframe/Eigenframe.entitlements
+
+      - name: Build with warnings treated as errors
+        run: swift build --configuration release -Xswiftc -warnings-as-errors
 
       - name: Build (debug)
         run: swift build --configuration debug
@@ -40,3 +53,18 @@ jobs:
 
       - name: Run tests
         run: swift test
+
+      # Assembles a bare bundle and signs it ad hoc the way the packaging
+      # script does, with the hardened runtime and the entitlements file, so a
+      # change that breaks signing fails here rather than on release day.
+      - name: Signing smoke test
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/Eigenframe.app"
+          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+          cp "$(swift build --configuration release --show-bin-path)/Eigenframe" "$app/Contents/MacOS/Eigenframe"
+          cp Eigenframe/Info.plist "$app/Contents/Info.plist"
+          codesign --force --options runtime --entitlements Eigenframe/Eigenframe.entitlements --sign - "$app"
+          codesign --verify --strict --verbose=2 "$app"
+          codesign --display --entitlements - "$app" 2>/dev/null | grep -q "com.apple.security.device.input-monitoring"
+          codesign --display --verbose=2 "$app" 2>&1 | grep -q "flags=.*runtime"

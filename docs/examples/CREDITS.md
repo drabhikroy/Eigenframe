@@ -11,7 +11,7 @@ These files are included to help you get started with Eigenframe. Both are NASA/
 
 ## cosmic_tornado_HH49_50.mp4
 
-**Title:** Flow through Cosmic Tornado — Herbig-Haro 49/50  
+**Title:** Flow through Cosmic Tornado: Herbig-Haro 49/50  
 **Credit:** ESA/Webb, NASA, CSA, STScI  
 **Source:** https://www.esa.int/ESA_Multimedia/Videos/2025/03/Flow_through_Cosmic_Tornado_Herbig-Haro_49_50  
 **Description:** A James Webb Space Telescope visualization flying through the Herbig-Haro 49/50 protostellar outflow, located approximately 630 light-years from Earth in the constellation Chamaeleon.

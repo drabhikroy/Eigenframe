@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"\>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
     <!--
@@ -8,7 +8,7 @@
       neither is available to a sandboxed process. That makes the hardened
       runtime the only thing standing between this app's Input Monitoring grant
       and any other process running as the same user, so the build script signs
-      with the hardened runtime option enabled.
+      with the hardened runtime option turned on.
 
       Do NOT add any of these three entitlements. Each one re-opens that path:
         com.apple.security.cs.disable-library-validation

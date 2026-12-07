@@ -84,8 +84,8 @@ final class AssignmentCodingTests: XCTestCase {
 // MARK: - Index → UUID Migration Tests
 //
 // Mirrors ConfigStore.migrateIndexAssignmentsIfNeeded: old 1-based index i maps
-// to the uuid of the i-th current Space. This is the core of the fix for
-// wallpapers not following their desktop across Mission Control reordering.
+// to the uuid of the i-th current Space, which is what keeps a wallpaper with
+// its desktop when Spaces are reordered in Mission Control.
 
 private func migrateIndexToUUID(pending: [Int: String], orderedUUIDs: [String]) -> [Assignment] {
     var out: [Assignment] = []
@@ -117,7 +117,7 @@ final class IndexToUUIDMigrationTests: XCTestCase {
     }
 
     /// After migration, reordering Spaces must NOT change which media a given
-    /// desktop resolves to — the whole point of the fix.
+    /// desktop resolves to.
     func testWallpaperFollowsDesktopAcrossReorder() {
         let migrated = migrateIndexToUUID(pending: pending, orderedUUIDs: ["UUID-A", "UUID-B", "UUID-C"])
 
@@ -151,7 +151,7 @@ final class IndexToUUIDMigrationTests: XCTestCase {
 // refresh() that lets the 5Hz full-list poll skip republishing when nothing
 // changed, while still catching a Mission Control reorder. Array equality on
 // a Swift array is order-sensitive, which is what makes a reorder register as
-// "changed" even though the set of uuids is identical — this suite pins that
+// "changed" even though the set of uuids is identical; this suite pins that
 // behavior down explicitly.
 
 private struct SpaceInfo: Equatable {
